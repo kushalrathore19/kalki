@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: #050505;
+    color: white;
+    overflow-x: hidden; /* Prevents horizontal scrollbars */
+    cursor: default; /* Reset default cursor */
+}
+
+/* Custom cursor handling */
+.custom-cursor-area {
+    cursor: none;
+}
+.custom-cursor-area a, 
+.custom-cursor-area button {
+    cursor: none;
+}
