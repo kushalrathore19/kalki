@@ -3,7 +3,6 @@ import { ArrowRight, Cpu, PenTool, TrendingUp, Brain, Zap, ChevronDown, MousePoi
 
 const App = () => {
   const [scrolled, setScrolled] = useState(false);
-  // Initialize with window dimensions if available to prevent 0,0 causing NaNs
   const [mousePos, setMousePos] = useState(() => {
     if (typeof window !== 'undefined') {
       return { x: window.innerWidth / 2, y: window.innerHeight / 2 };
@@ -26,7 +25,7 @@ const App = () => {
 
   return (
     <div className="min-h-screen bg-[#050505] text-gray-100 font-sans selection:bg-[#d4af37] selection:text-black overflow-x-hidden">
-      {/* GLOBAL STYLES & FONTS */}
+      
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
         
@@ -50,23 +49,20 @@ const App = () => {
         @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
 
         .custom-cursor-area { cursor: none; }
-        /* Hide scrollbar for cleaner look */
+        
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: #000; }
         ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
       `}</style>
 
-      {/* BACKGROUND PHYSICS ENGINE */}
       <BackgroundEngine mousePos={mousePos} />
       
-      {/* CUSTOM CURSOR & HUD */}
       <CustomCursorHUD mousePos={mousePos} visible={isHeroActive} />
 
-      {/* NAVIGATION */}
       <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'bg-[#050505]/80 backdrop-blur-xl border-b border-white/5 py-4' : 'bg-transparent py-8'}`}>
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-            {/* Small Logo for Nav when Scrolled */}
+            
           <div className={`font-display font-bold text-xl tracking-widest text-gold transition-opacity duration-300 ${scrolled ? 'opacity-100' : 'opacity-0'}`}>
             KALKI
           </div>
@@ -79,7 +75,6 @@ const App = () => {
         </div>
       </nav>
 
-      {/* HERO SECTION - RESTRUCTURED */}
       <section 
         className="relative z-10 min-h-screen flex flex-col justify-center items-center px-4 text-center overflow-hidden custom-cursor-area"
         onMouseEnter={() => setIsHeroActive(true)}
@@ -97,7 +92,6 @@ const App = () => {
                 </span>
             </div>
             
-            {/* MAIN TITLE: COSMIC GENESIS ENGINE */}
             <div className="w-full h-[500px] md:h-[650px] relative flex items-center justify-center mb-4 opacity-0 animate-fade-in-up" style={{animationDelay: '0.4s', animationFillMode: 'forwards'}}>
                <CosmicGenesisEngine />
             </div>
@@ -122,7 +116,6 @@ const App = () => {
         </div>
       </section>
 
-      {/* MATH ENTITY SECTION */}
       <section className="relative z-10 py-32 bg-gradient-to-b from-black via-zinc-900/20 to-black overflow-hidden border-y border-white/5">
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-100 contrast-150 mix-blend-overlay"></div>
         <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center relative">
@@ -154,7 +147,6 @@ const App = () => {
         </div>
       </section>
 
-      {/* CHAOS THEORY SECTION */}
       <section className="relative z-10 py-24 bg-black overflow-hidden">
          <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
             <div className="h-[500px] w-full relative glass-panel rounded-2xl border-gold/10 overflow-hidden">
@@ -183,7 +175,6 @@ const App = () => {
          </div>
       </section>
 
-      {/* NEURAL UPLINK SECTION */}
       <section className="relative z-10 py-24 bg-[#0a0a0a]">
         <div className="max-w-4xl mx-auto px-6">
           <div className="text-center mb-12">
@@ -198,7 +189,6 @@ const App = () => {
         </div>
       </section>
 
-      {/* ROLES GRID */}
       <section className="relative z-10 py-32 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
             <FluxGridEngine mousePos={mousePos} />
@@ -227,11 +217,9 @@ const App = () => {
         </div>
       </section>
 
-      {/* FOOTER & SIGNATURE */}
       <footer className="relative z-10 py-24 border-t border-white/5 bg-black">
         <div className="max-w-7xl mx-auto px-6 flex flex-col items-center gap-12">
           
-          {/* MATHEMATICAL SIGNATURE ENGINE */}
           <div className="w-full h-[150px] relative overflow-hidden flex items-center justify-center">
             <SignatureEngine />
           </div>
@@ -251,10 +239,6 @@ const App = () => {
   );
 };
 
-// -----------------------------------------------------------------------------
-// HIGH-FIDELITY COSMIC GENESIS ENGINE
-// "Golden Dust" Aesthetic - Realistic Particle Flow
-// -----------------------------------------------------------------------------
 const CosmicGenesisEngine = () => {
     const canvasRef = useRef(null);
     const particlesRef = useRef([]);
@@ -276,9 +260,6 @@ const CosmicGenesisEngine = () => {
         
         let globalTime = 0;
         
-        // --- 1. TARGET GENERATORS (PROCEDURAL) ---
-
-        // A. TEXT (KALKI) - Baseline
         const generateTextPoints = () => {
             if (width <= 0 || height <= 0) return [];
 
@@ -297,7 +278,6 @@ const CosmicGenesisEngine = () => {
             try {
                 const data = offCtx.getImageData(0, 0, width, height).data;
                 const p = [];
-                // Higher density for precision
                 const step = width < 800 ? 2 : 1; 
                 for (let y = 0; y < height; y += step) {
                     for (let x = 0; x < width; x += step) {
@@ -315,8 +295,6 @@ const CosmicGenesisEngine = () => {
             }
         };
 
-        // B. COMPLEX SACRED GEOMETRY (Aesthetic Replacement)
-        // REFACTORED: Normalized layers to fit in 0-0.8 range to allow big outer ring
         const getSacredGeometryPoint = (idx, total) => {
             const cx = width / 2;
             const cy = height / 2;
@@ -325,21 +303,18 @@ const CosmicGenesisEngine = () => {
             const norm = idx / total;
             const t = globalTime;
 
-            // Layer 1: Core Bindu Pulsing Point (Center)
             if (norm < 0.02) {
                 const r = size * 0.05 * (1 + 0.3 * Math.sin(t * 3));
                 const a = Math.random() * Math.PI * 2;
                 return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
             }
 
-            // Layer 2: Inner Flower of Life (Breathing)
             if (norm < 0.12) {
                 const rBase = size * 0.25;
                 const r = rBase * (1 + 0.1 * Math.sin(t * 2));
                 const loops = 8;
                 const segment = (norm - 0.02) / 0.10;
                 const angle = segment * Math.PI * 2;
-                // Flower petal shape
                 const shapeR = r * (0.9 + 0.1 * Math.cos(angle * loops)); 
                 const rot = t * 0.2;
                 return { 
@@ -348,20 +323,17 @@ const CosmicGenesisEngine = () => {
                 };
             }
 
-            // Layer 3: Rotating Star Polygon (Sri Yantra-ish)
             if (norm < 0.25) {
                 const r = size * 0.5;
                 const segment = (norm - 0.12) / 0.13;
-                const points = 9; // 9-pointed star
+                const points = 9; 
                 const angle = segment * Math.PI * 2;
-                const step = 4; // connecting every 4th point for sharp star
+                const step = 4; 
                 const starAngle = (Math.floor(segment * points) * Math.PI * 2 * step / points);
-                // Interpolate between star points for lines
                 const subSegment = (segment * points) % 1;
                 const nextStarAngle = ((Math.floor(segment * points) + 1) * Math.PI * 2 * step / points);
                 
                 const rot = -t * 0.15;
-                // Linear interpolation between points
                 const ix = r * Math.cos(starAngle) * (1-subSegment) + r * Math.cos(nextStarAngle) * subSegment;
                 const iy = r * Math.sin(starAngle) * (1-subSegment) + r * Math.sin(nextStarAngle) * subSegment;
 
@@ -371,15 +343,12 @@ const CosmicGenesisEngine = () => {
                 };
             }
 
-            // Layer 4: Rotating Squares (Bhupura Earth Element)
             if (norm < 0.40) {
                 const r = size * 0.7 * (1 + 0.05 * Math.cos(t));
                 const segment = (norm - 0.25) / 0.15;
                 const sides = 4;
                 const angle = segment * Math.PI * 2;
-                // Square shape
                 const k = sides;
-                // Formula for a square using cos
                 const shapeR = r / Math.cos(((angle + Math.PI/4) % (Math.PI/2)) - Math.PI/4);
                 
                 const rot = t * 0.1;
@@ -389,16 +358,13 @@ const CosmicGenesisEngine = () => {
                 };
             }
             
-            // Layer 5: Complex Interlace Spiral (Torus Knot projection)
             if (norm < 0.55) {
                 const segment = (norm - 0.40) / 0.15;
                 const rBase = size * 0.9;
-                const angle = segment * Math.PI * 2 * 12; // winding
-                // Torus knot logic projected to 2D
+                const angle = segment * Math.PI * 2 * 12; 
                 const p = 3; 
                 const q = 5;
                 const rKnot = rBase * (0.7 + 0.3 * Math.cos(q * angle / p));
-                // Add spiral effect
                 const spiralR = rKnot * (0.5 + 0.5 * segment);
                 
                 const rot = -t * 0.25;
@@ -408,13 +374,11 @@ const CosmicGenesisEngine = () => {
                 };
             }
 
-            // Layer 6: Outer Lotus Petals (Many petals)
             if (norm < 0.70) {
                 const rBase = size * 1.1;
                 const segment = (norm - 0.55) / 0.15;
                 const petals = 32;
                 const angle = segment * Math.PI * 2;
-                // Petal shape
                 const shapeR = rBase * (0.95 + 0.05 * Math.cos(angle * petals));
                 const rot = t * 0.05;
                 return {
@@ -423,7 +387,6 @@ const CosmicGenesisEngine = () => {
                 };
             }
             
-            // Layer 7: Inner Halo Ring (Subtle Wave)
             if (norm < 0.80) {
                 const segment = (norm - 0.70) / 0.10;
                 const angle = segment * Math.PI * 2;
@@ -437,21 +400,16 @@ const CosmicGenesisEngine = () => {
                 };
             }
 
-            // Layer 8: NEW OUTER CHAOS RING (Randomized Dust)
-            // Uses deterministic randomness based on index to prevent jitter
             const rBase = size * 1.4;
             
-            // Deterministic Pseudo-Random Number Generator based on index
             const seed = idx * 12.9898;
             const rand1 = Math.sin(seed) * 43758.5453 - Math.floor(Math.sin(seed) * 43758.5453);
             const rand2 = Math.sin(seed + 78.233) * 43758.5453 - Math.floor(Math.sin(seed + 78.233) * 43758.5453);
             
-            // Variable radius: anywhere from 1.4x to 2.4x size - highly scattered
             const rScatter = rBase + (rand1 * size * 1.2); 
             
             const angle = (idx * 0.05) + (rand2 * Math.PI * 2);
             
-            // Slow orbit
             const orbitSpeed = 0.05 * (rand1 > 0.5 ? 1 : -1);
             const rot = t * orbitSpeed;
 
@@ -461,38 +419,31 @@ const CosmicGenesisEngine = () => {
             };
         };
 
-        // C. SUDARSHANA CHAKRA (High Precision Weapon - SPINNING)
         const getChakraPoint = (idx, total) => {
             const cx = width / 2;
-            const cy = height / 2 - 80; // Finger Tip Position
+            const cy = height / 2 - 80; 
             
             const rBase = Math.min(width, height) * 0.22; 
             
-            // Continuous Fast Spin
-            const spin = globalTime * 20; // Very fast spin
+            const spin = globalTime * 20; 
             
             const part = idx % 20;
             
             let r, theta;
             
             if (part === 0) {
-                // CORE (Finger Contact)
                 r = Math.random() * 8;
                 theta = Math.random() * Math.PI * 2;
             } else if (part < 6) {
-                // SPOKES (12)
                 const spokeId = idx % 12;
                 const spokeAngle = (spokeId / 12) * Math.PI * 2;
                 const dist = Math.random() * rBase * 0.9;
                 r = dist;
                 theta = spokeAngle + spin;
             } else if (part < 12) {
-                // INNER DISC
                 r = (Math.random() * 0.5 + 0.4) * rBase;
-                // Add globalTime to rotate inner disc
                 theta = (idx / total) * Math.PI * 2 * 20 + spin;
             } else {
-                // SERRATED RIM (108 Teeth)
                 const teeth = 108;
                 const toothAngle = (idx / total) * Math.PI * 2 * 5; 
                 const sawtooth = Math.abs((toothAngle * teeth / Math.PI) % 2 - 1);
@@ -501,7 +452,6 @@ const CosmicGenesisEngine = () => {
                 theta = toothAngle + spin;
             }
 
-            // Tilt perspective
             const tilt = 0.4;
             const x = cx + r * Math.cos(theta);
             const y = cy + r * Math.sin(theta) * tilt;
@@ -509,7 +459,6 @@ const CosmicGenesisEngine = () => {
             return { x, y };
         };
 
-        // D. UNIVERSE (High-Definition Galaxy)
         const getUniversePoint = (p) => {
              if (!p.uniAngle) {
                  p.uniAngle = Math.random() * Math.PI * 2;
@@ -523,9 +472,7 @@ const CosmicGenesisEngine = () => {
              const maxR = Math.min(width, height) * 0.45;
              const twist = 5; 
              
-             // Dynamic expansion/breathing
              const r = Math.pow(p.uniDist, 1.5) * maxR * (1 + Math.sin(globalTime * 0.5)*0.05);
-             // Continuous rotation of the galaxy
              const angle = p.uniAngle + p.uniOffset + (p.uniDist * twist) + (globalTime * 0.2);
              
              return { 
@@ -550,9 +497,8 @@ const CosmicGenesisEngine = () => {
              }
         };
 
-        // --- FIX: ROBUST FONT LOADING ---
         init();
-        const fontTimeout = setTimeout(init, 600); // Retry to catch loaded fonts
+        const fontTimeout = setTimeout(init, 600); 
 
         const handleMouseEnter = () => { isHoveringRef.current = true; };
         const handleMouseLeave = () => { isHoveringRef.current = false; };
@@ -577,9 +523,7 @@ const CosmicGenesisEngine = () => {
             
             globalTime += 0.005;
             
-            // Sequence Logic - SLOWER TRANSITION FOR "LASTS LONGER"
             if (isHoveringRef.current) {
-                // Reduced from 0.6 to 0.2 to make phases last longer
                 if (sequenceTimeRef.current < 100) sequenceTimeRef.current += 0.2; 
             } else {
                 if (sequenceTimeRef.current > 0) sequenceTimeRef.current -= 1.0; 
@@ -595,41 +539,35 @@ const CosmicGenesisEngine = () => {
                     let randomness = 0.5;
                     let ease = 0.12; 
                     
-                    // --- PHASES ---
                     if (seq < 10) {
-                        // PHASE 1: KALKI
                         targetX = p.tx; targetY = p.ty;
                         currentPhaseLabel = "KALKI";
                         randomness = 0.1;
                     } else if (seq >= 10 && seq < 15) {
-                         // TRANSITION
                          targetX = p.x; 
                          targetY = p.y;
                          currentPhaseLabel = "INITIATING";
                          randomness = 5.0; 
                          ease = 0.05;
                     } else if (seq >= 15 && seq < 45) {
-                        // PHASE 2: SACRED GEOMETRY (Moving & Aesthetic)
                         const pt = getSacredGeometryPoint(i, particlesRef.current.length);
                         targetX = pt.x; 
                         targetY = pt.y;
                         currentPhaseLabel = "DIVINE ARCHITECTURE";
                         randomness = 0.001; 
                         
-                        // Dynamic Layered Coloring for Mandala
                         const norm = i / particlesRef.current.length;
-                        if (norm < 0.02) targetColor = { h: 0, s: 100, l: 90 }; // Center: Bright White/Red
-                        else if (norm < 0.12) targetColor = { h: 45, s: 100, l: 70 }; // Inner Flower: Gold
-                        else if (norm < 0.25) targetColor = { h: 180, s: 90, l: 60 }; // Star: Cyan
-                        else if (norm < 0.40) targetColor = { h: 30, s: 100, l: 65 }; // Squares: Orange/Gold
-                        else if (norm < 0.55) targetColor = { h: 200, s: 90, l: 70 }; // Spiral: Light Blue
-                        else if (norm < 0.70) targetColor = { h: 50, s: 100, l: 75 }; // Petals: Yellow/Gold
-                        else if (norm < 0.80) targetColor = { h: 160, s: 80, l: 60 }; // Inner Ring: Teal
-                        else targetColor = { h: 40, s: 40, l: 50 }; // Outer Chaos Ring: Faint Dust Gold
+                        if (norm < 0.02) targetColor = { h: 0, s: 100, l: 90 }; 
+                        else if (norm < 0.12) targetColor = { h: 45, s: 100, l: 70 }; 
+                        else if (norm < 0.25) targetColor = { h: 180, s: 90, l: 60 }; 
+                        else if (norm < 0.40) targetColor = { h: 30, s: 100, l: 65 }; 
+                        else if (norm < 0.55) targetColor = { h: 200, s: 90, l: 70 }; 
+                        else if (norm < 0.70) targetColor = { h: 50, s: 100, l: 75 }; 
+                        else if (norm < 0.80) targetColor = { h: 160, s: 80, l: 60 }; 
+                        else targetColor = { h: 40, s: 40, l: 50 }; 
 
                         ease = 0.10;
                     } else if (seq >= 45 && seq < 55) {
-                        // PHASE 3: GATHERING 
                         targetX = width / 2;
                         targetY = height / 2 - 80;
                         currentPhaseLabel = "SUMMONING";
@@ -637,7 +575,6 @@ const CosmicGenesisEngine = () => {
                         ease = 0.2; 
                         targetColor = { h: 200, s: 100, l: 90 }; 
                     } else if (seq >= 55 && seq < 75) {
-                        // PHASE 4: SUDARSHANA CHAKRA (Spinning)
                         const pt = getChakraPoint(i, particlesRef.current.length);
                         targetX = pt.x; targetY = pt.y;
                         currentPhaseLabel = "SUDARSHANA CHAKRA";
@@ -647,7 +584,6 @@ const CosmicGenesisEngine = () => {
                         else if (dist > 100) targetColor = {h: 40, s: 100, l: 60}; 
                         else targetColor = {h: 200, s: 100, l: 80}; 
                     } else {
-                        // PHASE 5: UNIVERSE
                         const pt = getUniversePoint(p);
                         targetX = pt.x; targetY = pt.y;
                         currentPhaseLabel = "COSMIC GENESIS";
@@ -657,7 +593,6 @@ const CosmicGenesisEngine = () => {
                         else targetColor = {h: 240 + Math.sin(i)*20, s: 70, l: 60}; 
                     }
 
-                    // --- PHYSICS ---
                     const dx = targetX - p.x;
                     const dy = targetY - p.y;
                     
@@ -1039,7 +974,6 @@ const CustomCursorHUD = ({ mousePos, visible }) => {
     useEffect(() => {
         let animationFrameId;
         const animate = () => {
-            // Use functional update to avoid dependency on 'cursorPos' state
             setCursorPos(prev => ({
                 x: prev.x + (mouseRef.current.x - prev.x) * 0.15, 
                 y: prev.y + (mouseRef.current.y - prev.y) * 0.15
@@ -1048,7 +982,7 @@ const CustomCursorHUD = ({ mousePos, visible }) => {
         };
         animate();
         return () => cancelAnimationFrame(animationFrameId);
-    }, []); // Empty dependency array = single effect cycle
+    }, []); 
 
     return (
         <div className={`fixed top-0 left-0 w-full h-full pointer-events-none z-[9999] overflow-hidden hidden md:block transition-opacity duration-300 ${visible ? 'opacity-100' : 'opacity-0'}`}>
@@ -1167,7 +1101,7 @@ const HeroGeometryEngine = ({ mousePos }) => {
     return <canvas ref={canvasRef} className="w-full h-full" />;
 };
 
-const SignatureEngine = ({ mousePos }) => {
+const SignatureEngine = () => {
     const canvasRef = useRef(null);
 
     useEffect(() => {
